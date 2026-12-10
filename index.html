@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>El Barbero del Barrio — Barber Shop à Alger</title>
+<style>
+:root{--bg:#10100f;--panel:#191918;--gold:#c9a45c;--cream:#f3eee4;--muted:#b8b1a5;--line:#34312b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#10100fee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:.08em}.brand span{color:var(--gold)}nav{display:flex;gap:24px;color:var(--muted);font-size:14px}nav a:hover{color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:#17130c;padding:13px 20px;border:0;border-radius:3px;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:transparent;color:var(--cream);border:1px solid var(--gold)}
+.hero{min-height:590px;display:grid;align-items:center;background:linear-gradient(90deg,#10100f 0%,#10100fe8 45%,#10100f55 100%),url('https://images.unsplash.com/photo-1504654595375-7b8f1c4e9e9b?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-inner{padding:90px 0;max-width:690px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.25em;text-transform:uppercase;font-weight:bold}.hero h1{font-size:clamp(42px,7vw,78px);line-height:1.02;margin:18px 0}.hero p{max-width:520px;color:#d4cec3;font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+section{padding:78px 0}.section-head{max-width:650px;margin-bottom:34px}.section-head h2{font-size:clamp(30px,4vw,44px);margin:8px 0}.section-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:5px}.card .num{color:var(--gold);font-size:13px;letter-spacing:.15em}.card h3{margin:12px 0 5px}.card p{color:var(--muted);font-size:14px}.price{color:var(--gold);font-weight:bold;font-size:20px;margin-top:16px}
+.booking{background:#171715;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}
+form{display:grid;gap:14px;background:var(--panel);padding:25px;border:1px solid var(--line);border-radius:5px}label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;margin-top:6px;padding:13px;background:#10100f;color:var(--cream);border:1px solid #454137;border-radius:3px;font:inherit}input:focus,select:focus{outline:1px solid var(--gold)}.hint{font-size:12px;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:20px;border-left:2px solid var(--gold);background:var(--panel)}.feature h3{margin:0 0 6px}.feature p{color:var(--muted);font-size:14px;margin:0}
+footer{padding:34px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){nav{display:none}.hero{min-height:540px}.cards,.features,.booking-grid{grid-template-columns:1fr}.booking-grid{gap:25px}section{padding:58px 0}}
+
+.queue-panel{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:5px}
+.queue-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.queue-list{display:grid;gap:10px;margin-top:18px}
+.queue-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:#10100f;border:1px solid var(--line);border-radius:4px}
+.queue-item small{display:block;color:var(--muted)}
+.queue-actions{display:flex;gap:8px;flex-wrap:wrap}
+.queue-actions button{padding:9px 12px}
+@media(max-width:760px){.queue-form{grid-template-columns:1fr}.queue-item{align-items:flex-start;flex-direction:column}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">EL BARBERO <span>DEL BARRIO</span></a>
+  <nav><a href="#services">Prestations</a><a href="#salon">Le salon</a><a href="#queue">File d’attente</a><a href="#queue">Rejoindre la file</a></nav>
+  <a class="btn" href="#queue">Rejoindre la file</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="hero-inner">
+  <div class="eyebrow">Barber shop · Alger</div>
+  <h1>Le style du quartier.<br><span style="color:var(--gold)">La précision en plus.</span></h1>
+  <p>Une coupe nette, une barbe soignée et un vrai moment pour prendre soin de ton style.</p>
+  <div class="actions"><a class="btn" href="#queue">Rejoindre la file</a><a class="btn secondary" href="#services">Voir les prestations</a></div>
+</div></div></section>
+<section id="services"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Nos prestations</div><h2>Un style propre. À chaque visite.</h2><p>Passe au salon : les clients sont pris dans l'ordre d'arrivée. Les tarifs ci-dessous sont des exemples à personnaliser.</p></div>
+  <div class="cards">
+    <article class="card"><div class="num">01 / COUPE</div><h3>Coupe classique & dégradé</h3><p>Une coupe adaptée à ton visage, finitions précises.</p><div class="price">À partir de — DA</div></article>
+    <article class="card"><div class="num">02 / BARBE</div><h3>Taille de barbe</h3><p>Contours nets et taille soignée.</p><div class="price">À partir de — DA</div></article>
+    <article class="card"><div class="num">03 / COMBO</div><h3>Coupe + barbe</h3><p>Le combo complet pour ressortir impeccable.</p><div class="price">À partir de — DA</div></article>
+  </div>
+</div></section>
+<section id="salon"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">El Barbero del Barrio</div><h2>Bienvenue chez toi.</h2><p>Un barber shop à Alger, dédié aux détails, à l'accueil et au travail bien fait. Passe nous voir pour rafraîchir ton look.</p></div>
+  <div class="features">
+    <div class="feature"><h3>Précision</h3><p>Des finitions propres et une attention aux détails.</p></div>
+    <div class="feature"><h3>File dans l’ordre</h3><p>Inscris-toi et suis ton tour en direct, sans rendez-vous ni choix d’heure.</p></div>
+    <div class="feature"><h3>À Alger</h3><p>Adresse et horaires à compléter avant la mise en ligne.</p></div>
+  </div>
+</div></section>
+
+<section id="queue"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">File d’attente</div><h2>Rejoins la file d’attente.</h2>
+  <p>Inscris-toi en quelques secondes. Les clients sont pris dans l’ordre d’arrivée, sans réservation ni choix d’heure.</p></div>
+  <div class="queue-panel">
+    <div id="customerTicket" style="display:none;text-align:center;padding:22px;background:#10100f;border:1px solid var(--gold);margin-bottom:18px;border-radius:5px">
+      <div class="eyebrow">Ton ticket · El Barbero del Barrio</div><h2 id="ticketName" style="font-size:30px;margin:10px 0">Bonjour</h2>
+      <div class="hint">Ta position dans la file</div><div id="ticketPosition" style="font-size:54px;color:var(--gold);font-weight:900;line-height:1.3">—</div>
+      <p id="ticketAhead" style="font-size:18px;margin:8px 0">Chargement…</p><p class="hint">Cette page se met à jour automatiquement. Aucune heure de passage n’est affichée. Garde ce lien pour suivre ton tour.</p>
+    </div>
+    <div id="publicJoin" style="margin-bottom:22px">
+      <h3 style="margin-top:0">Prendre ma place dans la file</h3>
+      <p class="hint">Entre ton prénom et ton numéro. Ton ticket sera créé automatiquement. Tu pourras suivre ta position avec un lien personnel.</p>
+      <form id="joinForm" class="queue-form">
+        <label>Ton prénom<input id="joinName" required maxlength="80" placeholder="Ton prénom"></label>
+        <label>Ton numéro de téléphone<input id="joinPhone" type="tel" required maxlength="30" placeholder="Ex. 0795 61 96 32"></label>
+        <button class="btn" type="submit">Rejoindre la file</button>
+      </form>
+      <p class="hint" id="joinStatus" aria-live="polite"></p>
+    </div>
+    <p class="hint" id="queueNotice" aria-live="polite">Après inscription, garde ton lien personnel pour suivre ta position. Les clients passent dans l’ordre d’arrivée.</p>
+  </div>
+</div></section>
+
+
+</main>
+<footer><div class="wrap foot"><div><strong style="color:var(--cream)">EL BARBERO DEL BARRIO</strong> · Alger</div><div>© <span id="year"></span> — Tous droits réservés</div></div></footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* File d'attente partagée via les fonctions Netlify et Supabase. */
+const API='/.netlify/functions/queue';
+function ticketLink(token){return `${location.origin}${location.pathname}?ticket=${encodeURIComponent(token)}`;}
+document.getElementById('joinForm').addEventListener('submit',async e=>{
+ e.preventDefault();const status=document.getElementById('joinStatus');const button=e.target.querySelector('button[type="submit"]');button.disabled=true;status.textContent='Création de ton ticket…';
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'join',name:document.getElementById('joinName').value.trim(),phone:document.getElementById('joinPhone').value.trim()})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Impossible de rejoindre la file.');location.href=ticketLink(d.client.token);}
+ catch(err){status.textContent=err.message;button.disabled=false;}
+});
+async function loadCustomerTicket(){
+ document.getElementById('customerTicket').style.display='block';document.getElementById('publicJoin').style.display='none';
+ const token=new URLSearchParams(location.search).get('ticket');
+ async function refresh(){try{const r=await fetch(`${API}?token=${encodeURIComponent(token)}`);const d=await r.json();if(!r.ok)throw new Error(d.error||'Ticket introuvable');document.getElementById('ticketName').textContent=`Bonjour ${d.name}`;document.getElementById('ticketPosition').textContent=`N° ${d.position}`;document.getElementById('ticketAhead').textContent=d.ahead===0?'C’est ton tour !':`${d.ahead} personne${d.ahead>1?'s':''} devant toi`;}catch(e){document.getElementById('ticketName').textContent='Ticket indisponible';document.getElementById('ticketAhead').textContent=e.message;}}
+ await refresh();setInterval(refresh,15000);
+}
+if(new URLSearchParams(location.search).has('ticket')) loadCustomerTicket();
+</script>
+</body></html>
