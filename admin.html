@@ -1,24 +1,210 @@
+
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111"><title>Gestion privée — El Barbero del Barrio</title>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Gestion privée — El Barbero del Barrio</title>
 <style>
-:root{--bg:#10100f;--panel:#191918;--gold:#c9a45c;--cream:#f3eee4;--muted:#b8b1a5;--line:#34312b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,sans-serif;line-height:1.5}.wrap{width:min(980px,92%);margin:auto}header{padding:22px 0;border-bottom:1px solid var(--line)}a{color:inherit;text-decoration:none}.brand{font-weight:900;letter-spacing:.08em}.brand span,.eyebrow{color:var(--gold)}main{padding:45px 0}h1{font-size:clamp(30px,5vw,44px);margin:8px 0}.hint,small{color:var(--muted);font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:5px;margin-top:20px}form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}label{font-size:13px;color:var(--muted)}input{width:100%;margin-top:6px;padding:13px;background:#10100f;color:var(--cream);border:1px solid #454137;border-radius:3px;font:inherit}.btn{display:inline-block;background:var(--gold);color:#17130c;padding:12px 17px;border:0;border-radius:3px;font-weight:800;cursor:pointer}.secondary{background:transparent;color:var(--cream);border:1px solid var(--gold)}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.list{display:grid;gap:10px;margin-top:18px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:#10100f;border:1px solid var(--line);border-radius:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{font-size:13px;padding:9px 12px}#manage{display:none}#notice{margin-top:14px;min-height:20px}@media(max-width:700px){form{grid-template-columns:1fr}.item{align-items:flex-start;flex-direction:column}}
-</style></head><body><header><div class="wrap"><a class="brand" href="/">EL BARBERO <span>DEL BARRIO</span></a> <span class="hint"> · Gestion privée</span></div></header>
-<main class="wrap"><div class="eyebrow">ESPACE BARBIER</div><h1>Gestion de la file d’attente</h1><p class="hint">Les clients sont affichés dans l’ordre d’arrivée. Aucun rendez-vous ni horaire à gérer.</p>
-<section id="login" class="panel"><h2>Accès réservé</h2><form id="loginForm" style="grid-template-columns:1fr auto"><label>Ton code secret<input id="pin" type="password" required placeholder="Code barbier"></label><button class="btn">Se connecter</button></form></section>
-<section id="manage"><div class="panel"><h2>Ajouter un client</h2><form id="addForm"><label>Prénom du client<input id="name" required maxlength="80" placeholder="Prénom"></label><label>Téléphone<input id="phone" type="tel" required maxlength="30" placeholder="Numéro de téléphone"></label><button class="btn">Ajouter à la fin</button></form><p class="hint">Le client ajouté sera placé à la fin de la file, après les personnes déjà inscrites.</p></div>
-<div class="panel"><div class="topline"><div><h2 style="margin:0">File actuelle</h2><div class="hint" id="count">Chargement…</div></div><button class="btn" id="next">Faire passer le suivant →</button></div><div class="list" id="list"></div></div><p class="hint" id="notice" aria-live="polite"></p><button class="btn secondary" id="logout">Déconnexion</button></section>
-</main><script>
-const API='/.netlify/functions/queue';let pin=sessionStorage.getItem('barberoAdminPin')||'';let clients=[];
-const request=async(method='GET',body=null)=>{const headers={'x-admin-pin':pin};const opts={method,headers};if(body){headers['Content-Type']='application/json';opts.body=JSON.stringify(body)}const r=await fetch(API,opts);const d=await r.json();if(!r.ok)throw Error(d.error||'Erreur');return d};
+:root{--bg:#10100f;--panel:#191918;--gold:#c9a45c;--cream:#f3eee4;--muted:#b8b1a5;--line:#34312b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,sans-serif;line-height:1.5}
+.wrap{width:min(980px,92%);margin:auto}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+.brand{font-weight:900;letter-spacing:.08em}
+.brand span,.eyebrow{color:var(--gold)}
+main{padding:45px 0}
+h1{font-size:clamp(30px,5vw,44px);margin:8px 0}
+.hint,small{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:5px;margin-top:20px}
+form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+label{font-size:13px;color:var(--muted)}
+input{width:100%;margin-top:6px;padding:13px;background:#10100f;color:var(--cream);border:1px solid #454137;border-radius:3px;font:inherit}
+.btn{display:inline-block;background:var(--gold);color:#17130c;padding:12px 17px;border:0;border-radius:3px;font-weight:800;cursor:pointer}
+.secondary{background:transparent;color:var(--cream);border:1px solid var(--gold)}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.list{display:grid;gap:10px;margin-top:18px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:#10100f;border:1px solid var(--line);border-radius:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions .btn{font-size:13px;padding:9px 12px}
+#manage{display:none}
+#notice{margin-top:14px;min-height:20px}
+#loginNotice{color:#ff7777;margin-top:12px;min-height:20px}
+@media(max-width:700px){form{grid-template-columns:1fr}.item{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="/">EL BARBERO <span>DEL BARRIO</span></a>
+<span class="hint"> · Gestion privée</span>
+</div>
+</header>
+<main class="wrap">
+<div class="eyebrow">ESPACE BARBIER</div>
+<h1>Gestion de la file d’attente</h1>
+<p class="hint">Les clients sont affichés dans l’ordre d’arrivée. Aucun rendez-vous ni horaire à gérer.</p>
+<section id="login" class="panel">
+<h2>Accès réservé</h2>
+<form id="loginForm" style="grid-template-columns:1fr auto">
+<label>Ton code secret
+<input id="pin" type="password" required placeholder="Code barbier">
+</label>
+<button class="btn" type="submit">Se connecter</button>
+</form>
+<p id="loginNotice" aria-live="polite"></p>
+</section>
+<section id="manage">
+<div class="panel">
+<h2>Ajouter un client</h2>
+<form id="addForm">
+<label>Prénom du client
+<input id="name" required maxlength="80" placeholder="Prénom">
+</label>
+<label>Téléphone
+<input id="phone" type="tel" required maxlength="30" placeholder="Numéro de téléphone">
+</label>
+<button class="btn" type="submit">Ajouter à la fin</button>
+</form>
+<p class="hint">Le client ajouté sera placé à la fin de la file.</p>
+</div>
+<div class="panel">
+<div class="topline">
+<div>
+<h2 style="margin:0">File actuelle</h2>
+<div class="hint" id="count">Chargement…</div>
+</div>
+<button class="btn" id="next" type="button">Faire passer le suivant →</button>
+</div>
+<div class="list" id="list"></div>
+</div>
+<p class="hint" id="notice" aria-live="polite"></p>
+<button class="btn secondary" id="logout" type="button">Déconnexion</button>
+</section>
+</main>
+<script>
+const API='/.netlify/functions/queue';
+let pin=sessionStorage.getItem('barberoAdminPin')||'';
+let clients=[];
+const request=async(method='GET',body=null)=>{
+const headers={'x-admin-pin':pin};
+const opts={method,headers};
+if(body){headers['Content-Type']='application/json';opts.body=JSON.stringify(body)}
+const r=await fetch(API,opts);
+const d=await r.json();
+if(!r.ok)throw Error(d.error||'Erreur serveur');
+return d;
+};
 const notice=t=>document.getElementById('notice').textContent=t;
+const loginNotice=t=>document.getElementById('loginNotice').textContent=t;
 const ticketLink=t=>`${location.origin}/?ticket=${encodeURIComponent(t)}`;
-function show(){document.getElementById('login').style.display='none';document.getElementById('manage').style.display='block'}
-function logout(){pin='';sessionStorage.removeItem('barberoAdminPin');document.getElementById('manage').style.display='none';document.getElementById('login').style.display='block';document.getElementById('pin').value=''}
-async function refresh(){try{const d=await request();clients=d.clients||[];render()}catch(e){notice(e.message);if(e.message.toLowerCase().includes('code'))logout()}}
-function render(){const list=document.getElementById('list');document.getElementById('count').textContent=`${clients.length} client${clients.length>1?'s':''} en attente`;list.innerHTML='';if(!clients.length){list.innerHTML='<p class="hint">La file est vide.</p>';return}clients.forEach((c,i)=>{const item=document.createElement('div');item.className='item';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=`N° ${i+1} — ${c.name}`;const phone=document.createElement('small');phone.textContent=c.phone;info.append(title,document.createElement('br'),phone);const actions=document.createElement('div');actions.className='actions';const link=ticketLink(c.token);const copy=document.createElement('button');copy.className='btn secondary';copy.textContent='Copier le lien client';copy.onclick=async()=>{try{await navigator.clipboard.writeText(link);notice('Lien copié.')}catch{prompt('Copie ce lien :',link)}};actions.append(copy);const digits=String(c.phone||'').replace(/\D/g,'');const intl=digits.startsWith('0')?'213'+digits.slice(1):digits;const msg=`Bonjour ${c.name}, voici ton lien pour suivre ton tour chez El Barbero del Barrio : ${link}`;const wa=document.createElement('a');wa.className='btn secondary';wa.textContent='WhatsApp';wa.href=`https://wa.me/${intl}?text=${encodeURIComponent(msg)}`;wa.target='_blank';actions.append(wa);const remove=document.createElement('button');remove.className='btn secondary';remove.textContent='Retirer';remove.onclick=async()=>{if(!confirm(`Retirer ${c.name} de la file ?`))return;try{await request('POST',{action:'remove',id:c.id});await refresh()}catch(e){notice(e.message)}};actions.append(remove);item.append(info,actions);list.append(item)})}
-document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();pin=document.getElementById('pin').value;try{await request();sessionStorage.setItem('barberoAdminPin',pin);show();await refresh()}catch(err){notice(err.message);pin=''}});
-document.getElementById('addForm').addEventListener('submit',async e=>{e.preventDefault();try{await request('POST',{action:'add',name:document.getElementById('name').value.trim(),phone:document.getElementById('phone').value.trim()});e.target.reset();await refresh();notice('Client ajouté à la fin de la file.')}catch(err){notice(err.message)}});
-document.getElementById('next').addEventListener('click',async()=>{if(!clients.length){notice('La file est vide.');return}try{await request('POST',{action:'next'});await refresh();notice('Le client suivant a été marqué comme servi.')}catch(e){notice(e.message)}});
+function show(){
+document.getElementById('login').style.display='none';
+document.getElementById('manage').style.display='block';
+}
+function logout(){
+pin='';
+sessionStorage.removeItem('barberoAdminPin');
+document.getElementById('manage').style.display='none';
+document.getElementById('login').style.display='block';
+document.getElementById('pin').value='';
+}
+async function refresh(){
+try{
+const d=await request();
+clients=d.clients||[];
+render();
+}catch(e){
+notice(e.message);
+if(e.message.toLowerCase().includes('code'))logout();
+}
+}
+function render(){
+const list=document.getElementById('list');
+document.getElementById('count').textContent=`${clients.length} client${clients.length>1?'s':''} en attente`;
+list.innerHTML='';
+if(!clients.length){list.innerHTML='<p class="hint">La file est vide.</p>';return}
+clients.forEach((c,i)=>{
+const item=document.createElement('div');
+item.className='item';
+const info=document.createElement('div');
+const title=document.createElement('strong');
+title.textContent=`N° ${i+1} — ${c.name}`;
+const phone=document.createElement('small');
+phone.textContent=c.phone;
+info.append(title,document.createElement('br'),phone);
+const actions=document.createElement('div');
+actions.className='actions';
+const link=ticketLink(c.token);
+const copy=document.createElement('button');
+copy.className='btn secondary';
+copy.type='button';
+copy.textContent='Copier le lien client';
+copy.onclick=async()=>{
+try{await navigator.clipboard.writeText(link);notice('Lien copié.')}
+catch{prompt('Copie ce lien :',link)}
+};
+actions.append(copy);
+const digits=String(c.phone||'').replace(/\D/g,'');
+const intl=digits.startsWith('0')?'213'+digits.slice(1):digits;
+const msg=`Bonjour ${c.name}, voici ton lien pour suivre ton tour chez El Barbero del Barrio : ${link}`;
+const wa=document.createElement('a');
+wa.className='btn secondary';
+wa.textContent='WhatsApp';
+wa.href=`https://wa.me/${intl}?text=${encodeURIComponent(msg)}`;
+wa.target='_blank';
+actions.append(wa);
+const remove=document.createElement('button');
+remove.className='btn secondary';
+remove.type='button';
+remove.textContent='Retirer';
+remove.onclick=async()=>{
+if(!confirm(`Retirer ${c.name} de la file ?`))return;
+try{await request('POST',{action:'remove',id:c.id});await refresh()}
+catch(e){notice(e.message)}
+};
+actions.append(remove);
+item.append(info,actions);
+list.append(item);
+});
+}
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+e.preventDefault();
+pin=document.getElementById('pin').value;
+loginNotice('Vérification du code…');
+try{
+await request();
+sessionStorage.setItem('barberoAdminPin',pin);
+loginNotice('');
+show();
+await refresh();
+}catch(err){
+loginNotice('Erreur : '+err.message);
+pin='';
+}
+});
+document.getElementById('addForm').addEventListener('submit',async e=>{
+e.preventDefault();
+try{
+await request('POST',{action:'add',name:document.getElementById('name').value.trim(),phone:document.getElementById('phone').value.trim()});
+e.target.reset();
+await refresh();
+notice('Client ajouté à la fin de la file.');
+}catch(err){notice(err.message)}
+});
+document.getElementById('next').addEventListener('click',async()=>{
+if(!clients.length){notice('La file est vide.');return}
+try{await request('POST',{action:'next'});await refresh();notice('Le client suivant a été marqué comme servi.')}
+catch(e){notice(e.message)}
+});
 document.getElementById('logout').addEventListener('click',logout);
-if(pin){request().then(()=>{show();refresh()}).catch(()=>logout())}setInterval(()=>{if(pin&&document.getElementById('manage').style.display!=='none')refresh()},15000);
-</script></body></html>
+if(pin){
+request().then(()=>{show();refresh()}).catch(()=>{logout();loginNotice('Session expirée. Entre à nouveau ton code.')});
+}
+setInterval(()=>{if(pin&&document.getElementById('manage').style.display!=='none')refresh()},15000);
+</script>
+</body>
+</html>
+
